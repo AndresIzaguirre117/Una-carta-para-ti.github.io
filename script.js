@@ -5,7 +5,7 @@
 //  Funciona también con álbumes, playlists y artistas.
 // ============================================================
 const SONGS = [
-  { title: "Una canción para ti", artist: "", link: "https://open.spotify.com/intl-es/track/51ZgWukMc1G5DailAaRbNP?si=3ba80ca426e2426a" },
+  { title: "Una canción para ti", artist: "", link: "https://open.spotify.com/track/70ygVDJv1Wou8WGD34K5An?si=QSSC5tXzSguzFeRmVFNG2Q&utm_source=copy-link" },
 ];
 
 // Color de fondo del código (hex sin #) y color de las barras: "black" o "white"
