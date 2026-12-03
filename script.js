@@ -34,7 +34,7 @@ function renderSongs() {
 
     const name = document.createElement("div");
     name.className = "song-name";
-    name.textContent = s.title || "Una canción para ti";
+    name.textContent = s.title || "Espero Sacarle una sonrisa";
     a.appendChild(name);
 
     if (s.artist) {
