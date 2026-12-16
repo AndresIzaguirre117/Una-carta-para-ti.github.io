@@ -339,3 +339,76 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* ============ Cumpleaños: globos y confeti ============ */
+.greeting-line { font-size: clamp(22px, 4.8vw, 36px); }
+.greeting-name { font-size: clamp(34px, 7.4vw, 58px); }
+
+.balloons {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.balloons span {
+  position: absolute;
+  bottom: -90px;
+  width: 34px;
+  height: 44px;
+  border-radius: 50% 50% 48% 48%;
+  background:
+    radial-gradient(circle at 30% 28%, rgba(255,255,255,.75), transparent 36%),
+    var(--c, #f4b9c4);
+  opacity: 0;
+  animation: balloonUp var(--dur, 15s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.balloons span::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 1px;
+  height: 38px;
+  background: rgba(185, 107, 120, .35);
+}
+
+.balloons span:nth-child(1) { left: 8%;  --c: #f4b9c4; --dur: 16s; --delay: 3s; }
+.balloons span:nth-child(2) { left: 26%; --c: #f6dca8; --dur: 19s; --delay: 7s;  width: 28px; height: 37px; }
+.balloons span:nth-child(3) { left: 52%; --c: #e8a3ae; --dur: 17s; --delay: 10s; }
+.balloons span:nth-child(4) { left: 74%; --c: #fbd9df; --dur: 20s; --delay: 5s;  width: 30px; height: 40px; }
+.balloons span:nth-child(5) { left: 90%; --c: #c97987; --dur: 18s; --delay: 12s; }
+
+@keyframes balloonUp {
+  0%   { transform: translate(0, 0) rotate(-4deg); opacity: 0; }
+  10%  { opacity: .85; }
+  50%  { transform: translate(14px, -55vh) rotate(4deg); }
+  90%  { opacity: .85; }
+  100% { transform: translate(-8px, -118vh) rotate(-3deg); opacity: 0; }
+}
+
+.confetti {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.confetti i {
+  position: absolute;
+  top: -16px;
+  width: 8px;
+  height: 14px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: confettiFall var(--d, 4s) linear var(--delay, 0s) forwards;
+}
+
+@keyframes confettiFall {
+  0%   { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg); }
+  85%  { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(var(--x, 0px), 105vh, 0) rotate(var(--r, 540deg)); }
+}
